@@ -1,0 +1,125 @@
+/* Safari-style Firefox: tabs as pills beside the traffic lights, a centred address bar,
+   macOS dark-mode colours. Pure CSS: delete the chrome folder to go back to stock. */
+
+:root {
+  --mac-window:   #1e1e20;
+  --mac-toolbar:  #2a2a2c;
+  --mac-field:    #1c1c1e;
+  --mac-tab:      #3a3a3c;
+  --mac-hover:    #323234;
+  --mac-text:     #f2f2f7;
+  --mac-subtle:   #8e8e93;
+  --mac-accent:   #0a84ff;
+  --mac-debian:   #d70a53;
+  --mac-radius:   9px;
+
+  --toolbar-bgcolor: var(--mac-toolbar) !important;
+  --toolbar-color: var(--mac-text) !important;
+  --tab-selected-bgcolor: var(--mac-tab) !important;
+  --toolbar-field-background-color: var(--mac-field) !important;
+  --toolbar-field-focus-background-color: var(--mac-field) !important;
+  --toolbar-field-color: var(--mac-text) !important;
+  --toolbar-field-focus-border-color: var(--mac-accent) !important;
+  --focus-outline-color: var(--mac-accent) !important;
+  --lwt-accent-color: var(--mac-window) !important;
+  --lwt-text-color: var(--mac-text) !important;
+  --arrowpanel-background: #28282a !important;
+  --arrowpanel-color: var(--mac-text) !important;
+  --arrowpanel-border-radius: 12px !important;
+  --urlbar-box-bgcolor: var(--mac-field) !important;
+  font-family: "Inter", sans-serif !important;
+}
+
+/* ---- one calm surface: title bar, tabs and toolbar share a colour ---- */
+#navigator-toolbox {
+  background: var(--mac-toolbar) !important;
+  border-bottom: 1px solid #000 !important;
+}
+#TabsToolbar, #nav-bar, #PersonalToolbar { background: transparent !important; }
+#nav-bar { box-shadow: none !important; border-top: none !important; padding-block: 2px 6px !important; }
+
+/* ---- tabs: rounded pills, no lines, close button only on hover (Safari) ---- */
+#TabsToolbar { padding-top: 6px !important; }
+.tabbrowser-tab { padding-inline: 2px !important; }
+.tab-background {
+  border-radius: var(--mac-radius) !important;
+  margin-block: 3px !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+.tabbrowser-tab:not([selected]):hover .tab-background { background: var(--mac-hover) !important; }
+.tabbrowser-tab[selected] .tab-background {
+  background: var(--mac-tab) !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,.35) !important;
+}
+.tab-label { font-size: 12px !important; }
+.tabbrowser-tab:not([selected]) .tab-label { color: var(--mac-subtle) !important; }
+.tabbrowser-tab:not(:hover) .tab-close-button { visibility: collapse !important; }
+.tab-secondary-label { display: none !important; }
+.tabbrowser-tab::after, .tabbrowser-tab::before,
+#tabbrowser-tabs { border: none !important; }
+#tabbrowser-tabs { border-inline-start: 0 !important; --tabstrip-inner-border: transparent !important; }
+.titlebar-buttonbox-container, .titlebar-spacer { border: none !important; }
+/* a small Debian-red dot on the tab that is playing sound */
+.tabbrowser-tab[soundplaying] .tab-label::after { content: "  ●"; color: var(--mac-debian); }
+
+/* buttons Safari doesn't have */
+#firefox-view-button, #alltabs-button, .titlebar-spacer[type="pre-tabs"] { display: none !important; }
+
+/* ---- address bar: centred, rounded, quiet until focused ---- */
+#urlbar-container { max-width: 760px !important; margin-inline: auto !important; }
+#nav-bar-customization-target > :is(#urlbar-container) { flex: 1 1 auto !important; }
+#urlbar-background {
+  border-radius: var(--mac-radius) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+#urlbar[focused] > #urlbar-background {
+  outline: 3px solid color-mix(in srgb, var(--mac-accent) 55%, transparent) !important;
+  outline-offset: 0 !important;
+}
+#urlbar:not([focused]) #urlbar-input { text-align: center !important; }
+#urlbar-input { font-size: 13px !important; }
+#identity-box, #tracking-protection-icon-container { opacity: .7; }
+#urlbar:hover #identity-box, #urlbar[focused] #identity-box,
+#urlbar:hover #tracking-protection-icon-container { opacity: 1; }
+.urlbarView { border-radius: 0 0 12px 12px !important; }
+.urlbarView-row[selected] { background: var(--mac-accent) !important; border-radius: 6px !important; }
+
+/* ---- toolbar buttons: flat, rounded hover like macOS ---- */
+toolbarbutton .toolbarbutton-icon, toolbarbutton .toolbarbutton-badge-stack {
+  border-radius: 7px !important;
+}
+#nav-bar toolbarbutton:not([disabled]):hover > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
+  background: var(--mac-hover) !important;
+}
+
+/* ---- menus and popups: rounded, dark, a little translucent feel ---- */
+menupopup, panel {
+  --panel-border-radius: 12px !important;
+  --panel-background: #28282a !important;
+  --panel-color: var(--mac-text) !important;
+}
+menupopup menuitem[_moz-menuactive], menupopup menu[_moz-menuactive] {
+  background: var(--mac-accent) !important;
+  color: #fff !important;
+  border-radius: 5px !important;
+}
+
+/* ---- traffic lights instead of ✕ – ▢ (order comes from the GTK layout: close, minimise, maximise on the left) ---- */
+.titlebar-buttonbox { margin-inline: 12px 8px !important; gap: 8px !important; }
+.titlebar-button { padding: 0 !important; background: transparent !important; }
+.titlebar-button > .toolbarbutton-icon {
+  list-style-image: none !important;
+  width: 12px !important; height: 12px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  box-shadow: inset 0 0 0 .5px rgba(0,0,0,.25) !important;
+}
+.titlebar-close   > .toolbarbutton-icon { background: #ff5f57 !important; }
+.titlebar-min     > .toolbarbutton-icon { background: #febc2e !important; }
+.titlebar-max     > .toolbarbutton-icon,
+.titlebar-restore > .toolbarbutton-icon { background: #28c840 !important; }
+.titlebar-button:hover > .toolbarbutton-icon { filter: brightness(.85); }
+/* unfocused window: grey dots, like macOS */
+#navigator-toolbox:-moz-window-inactive .titlebar-button > .toolbarbutton-icon { background: #4a4a4c !important; }

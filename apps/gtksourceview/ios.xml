@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ios: xcode-style syntax colours on the apple dark palette, same as the vs code, kate and neovim themes.
+     used by every GtkSourceView editor: meld, mousepad, gedit. -->
+<style-scheme id="ios" name="iOS Dark" version="1.0">
+  <author>dotfiles</author>
+  <description>Apple system colours, Xcode-like syntax colours</description>
+
+  <color name="bg"       value="#1f1f24"/>
+  <color name="bg2"      value="#26262b"/>
+  <color name="line"     value="#2c2c2e"/>
+  <color name="sel"      value="#3f638b"/>
+  <color name="fg"       value="#dfdfe0"/>
+  <color name="faint"    value="#636366"/>
+  <color name="comment"  value="#6c7986"/>
+  <color name="keyword"  value="#fc5fa3"/>
+  <color name="string"   value="#fc6a5d"/>
+  <color name="number"   value="#d0bf69"/>
+  <color name="type"     value="#5dd8ff"/>
+  <color name="builtin"  value="#d0a8ff"/>
+  <color name="func"     value="#41a1c0"/>
+  <color name="preproc"  value="#fd8f3f"/>
+  <color name="attr"     value="#bf8555"/>
+  <color name="const"    value="#67b7a4"/>
+  <color name="link"     value="#5482ff"/>
+  <color name="blue"     value="#0a84ff"/>
+  <color name="red"      value="#ff453a"/>
+  <color name="green"    value="#30d158"/>
+  <color name="yellow"   value="#ffd60a"/>
+
+  <style name="text"                    foreground="fg" background="bg"/>
+  <style name="selection"               foreground="#ffffff" background="sel"/>
+  <style name="selection-unfocused"     background="line"/>
+  <style name="cursor"                  foreground="blue"/>
+  <style name="current-line"            background="line"/>
+  <style name="current-line-number"     foreground="fg" background="line" bold="true"/>
+  <style name="line-numbers"            foreground="faint" background="bg"/>
+  <style name="right-margin"            foreground="line" background="bg2"/>
+  <style name="draw-spaces"             foreground="line"/>
+  <style name="background-pattern"      background="bg2"/>
+  <style name="bracket-match"           background="#2f4560" bold="true"/>
+  <style name="bracket-mismatch"        foreground="red" underline="true"/>
+  <style name="search-match"            background="#5c5121"/>
+
+  <style name="def:comment"             foreground="comment" italic="true"/>
+  <style name="def:shebang"             foreground="comment" bold="true"/>
+  <style name="def:doc-comment-element" foreground="builtin" italic="true"/>
+  <style name="def:keyword"             foreground="keyword" bold="true"/>
+  <style name="def:statement"           foreground="keyword" bold="true"/>
+  <style name="def:builtin"             foreground="builtin"/>
+  <style name="def:type"                foreground="type"/>
+  <style name="def:string"              foreground="string"/>
+  <style name="def:special-char"        foreground="number"/>
+  <style name="def:character"           foreground="number"/>
+  <style name="def:number"              foreground="number"/>
+  <style name="def:floating-point"      foreground="number"/>
+  <style name="def:decimal"             foreground="number"/>
+  <style name="def:base-n-integer"      foreground="number"/>
+  <style name="def:boolean"             foreground="keyword" bold="true"/>
+  <style name="def:special-constant"    foreground="keyword" bold="true"/>
+  <style name="def:constant"            foreground="const"/>
+  <style name="def:identifier"          foreground="fg"/>
+  <style name="def:function"            foreground="func"/>
+  <style name="def:preprocessor"        foreground="preproc"/>
+  <style name="def:net-address"         foreground="link" underline="true"/>
+  <style name="def:link-destination"    foreground="link" underline="true"/>
+  <style name="def:heading"             foreground="keyword" bold="true"/>
+  <style name="def:emphasis"            italic="true"/>
+  <style name="def:strong-emphasis"     bold="true"/>
+  <style name="def:inline-code"         foreground="string"/>
+  <style name="def:insertion"           foreground="green"/>
+  <style name="def:deletion"            foreground="red"/>
+  <style name="def:error"               foreground="red" underline="error"/>
+  <style name="def:warning"             foreground="#ff9f0a" underline="error"/>
+  <style name="def:note"                foreground="yellow" bold="true"/>
+  <style name="def:underlined"          underline="true"/>
+
+  <style name="diff:added-line"         foreground="green"/>
+  <style name="diff:removed-line"       foreground="red"/>
+  <style name="diff:changed-line"       foreground="blue"/>
+  <style name="diff:location"           foreground="type"/>
+  <style name="xml:attribute-name"      foreground="attr"/>
+  <style name="xml:element-name"        foreground="type"/>
+  <style name="xml:tags"                foreground="type"/>
+  <style name="css:property-name"       foreground="const"/>
+</style-scheme>

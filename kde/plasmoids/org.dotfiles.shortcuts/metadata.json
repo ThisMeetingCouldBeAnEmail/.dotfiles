@@ -1,0 +1,14 @@
+{
+    "KPlugin": {
+        "Authors": [{ "Name": "dotfiles" }],
+        "Category": "Utilities",
+        "Description": "Read-only cheat sheet of the macOS-style shortcuts",
+        "Icon": "input-keyboard",
+        "Id": "org.dotfiles.shortcuts",
+        "License": "MIT",
+        "Name": "macOS Shortcuts",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

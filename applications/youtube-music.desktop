@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=YouTube Music
+Comment=Stream music from music.youtube.com
+Exec=/usr/bin/google-chrome-stable --profile-directory=Default --app=https://music.youtube.com/
+Icon=youtube-music-desktop-app
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+StartupWMClass=chrome-music.youtube.com__-Default
+Keywords=youtube;music;ytmusic;

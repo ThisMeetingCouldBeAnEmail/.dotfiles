@@ -1,0 +1,49 @@
+/* Clean start page (about:home + new tab): Debian swirl, one search field, one row of shortcuts.
+   Everything else (stories, weather, highlights, sponsored) is switched off in user.js. */
+@-moz-document url("about:home"), url("about:newtab"), url("about:privatebrowsing") {
+  :root, body, .outer-wrapper, main {
+    --newtab-background-color: #1c1c1e !important;
+    --newtab-background-color-secondary: #2c2c2e !important;
+    --newtab-text-primary-color: #f2f2f7 !important;
+    --newtab-text-secondary-color: #8e8e93 !important;
+    --newtab-primary-action-background: #0a84ff !important;
+    background: #1c1c1e !important;
+    font-family: "Inter", sans-serif !important;
+  }
+  /* centre everything a little above the middle, like a Safari start page */
+  .outer-wrapper { padding-top: 16vh !important; }
+
+  /* Debian swirl instead of the Firefox logo and wordmark */
+  .logo-and-wordmark .logo, .logo-and-wordmark .wordmark { display: none !important; }
+  .logo-and-wordmark {
+    width: 96px !important; height: 96px !important;
+    margin: 0 auto 36px !important;
+    background: url("debian-swirl.png") center / contain no-repeat !important;
+  }
+
+  /* one rounded search field */
+  .search-wrapper { padding-bottom: 28px !important; }
+  .search-handoff-button, .search-wrapper input {
+    border-radius: 12px !important;
+    background-color: #2c2c2e !important;
+    border: 1px solid #3a3a3c !important;
+    box-shadow: none !important;
+    color: #f2f2f7 !important;
+  }
+  .search-handoff-button:hover, .search-wrapper input:focus { border-color: #0a84ff !important; }
+
+  /* shortcuts: flat rounded tiles, quiet labels */
+  .top-sites-list { justify-content: center !important; }
+  .top-site-outer .tile {
+    border-radius: 16px !important;
+    background: #2c2c2e !important;
+    box-shadow: none !important;
+  }
+  .top-site-outer:hover .tile { background: #3a3a3c !important; }
+  .top-site-outer .title, .top-site-outer .title span { color: #8e8e93 !important; font-size: 11px !important; }
+  .top-site-outer .title .sponsored-label, .top-site-outer .context-menu-button,
+  .top-site-outer.add-button, .top-sites .section-top-bar { display: none !important; }
+
+  /* nothing else on the page (most of it is also switched off in user.js) */
+  .weatherSidebar, .weather, .discovery-stream, .ds-layout, .wallpaper-attribution { display: none !important; }
+}

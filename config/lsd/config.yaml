@@ -1,0 +1,14 @@
+# lsd: apple palette (colours.yaml), nerd font icons, git status column in long view
+color:
+  when: auto
+  theme: custom
+icons:
+  when: auto
+  theme: fancy
+  separator: "  "
+date: "+%e %b %H:%M"
+size: short
+permission: rwx
+sorting:
+  dir-grouping: first
+blocks: [permission, user, size, date, git, name]

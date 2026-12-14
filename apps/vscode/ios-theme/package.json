@@ -1,0 +1,37 @@
+{
+	"name": "ios-theme",
+	"displayName": "iOS Theme",
+	"description": "Light and dark editor themes in the style of iOS/macOS: system colours for the chrome, Xcode-like syntax colours.",
+	"version": "1.0.0",
+	"publisher": "debsur",
+	"license": "MIT",
+	"engines": {
+		"vscode": "^1.80.0"
+	},
+	"categories": [
+		"Themes"
+	],
+	"repository": {
+		"type": "git",
+		"url": "https://localhost/ios-theme"
+	},
+	"contributes": {
+		"themes": [
+			{
+				"label": "iOS Light",
+				"uiTheme": "vs",
+				"path": "./themes/ios-light-color-theme.json"
+			},
+			{
+				"label": "iOS Dark",
+				"uiTheme": "vs-dark",
+				"path": "./themes/ios-dark-color-theme.json"
+			}
+		]
+	},
+	"__metadata": {
+		"installedTimestamp": 1797111857470,
+		"targetPlatform": "undefined",
+		"size": 27688
+	}
+}

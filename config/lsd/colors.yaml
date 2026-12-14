@@ -1,0 +1,39 @@
+# apple system colours. file names take their colour from LS_COLORS (set in .zshrc).
+user: "#ff9f0a"
+group: "#8e8e93"
+permission:
+  read: "#32d74b"
+  write: "#ffd60a"
+  exec: "#ff453a"
+  exec-sticky: "#bf5af2"
+  no-access: "#48484a"
+  octal: "#8e8e93"
+  acl: "#64d2ff"
+  context: "#64d2ff"
+date:
+  hour-old: "#f2f2f7"
+  day-old: "#aeaeb2"
+  older: "#636366"
+size:
+  none: "#48484a"
+  small: "#aeaeb2"
+  medium: "#ff9f0a"
+  large: "#ff453a"
+inode:
+  valid: "#8e8e93"
+  invalid: "#48484a"
+links:
+  valid: "#64d2ff"
+  invalid: "#ff453a"
+tree-edge: "#48484a"
+git-status:
+  default: "#8e8e93"
+  unmodified: "#636366"
+  ignored: "#48484a"
+  new-in-index: "#32d74b"
+  new-in-workdir: "#32d74b"
+  typechange: "#ffd60a"
+  deleted: "#ff453a"
+  renamed: "#64d2ff"
+  modified: "#ff9f0a"
+  conflicted: "#ff375f"

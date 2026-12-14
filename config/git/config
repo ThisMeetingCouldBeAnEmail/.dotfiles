@@ -1,0 +1,33 @@
+# delta in apple colors. read alongside ~/.gitconfig (which wins on any clash),
+# so your name, email and credential helpers stay there.
+[core]
+	pager = delta
+[interactive]
+	diffFilter = delta --color-only
+[merge]
+	conflictStyle = zdiff3
+[diff]
+	algorithm = histogram
+	colorMoved = default
+[delta]
+	navigate = true
+	syntax-theme = apple
+	line-numbers = true
+	hyperlinks = true
+	file-style = bold "#f2f2f7"
+	file-decoration-style = "#48484a" ul
+	hunk-header-style = file line-number syntax
+	hunk-header-decoration-style = "#3a3a3c" box
+	hunk-header-file-style = "#64d2ff"
+	hunk-header-line-number-style = "#ff9f0a"
+	minus-style = syntax "#3b1d1f"
+	minus-emph-style = syntax "#6b2426"
+	plus-style = syntax "#183522"
+	plus-emph-style = syntax "#1f5c2f"
+	line-numbers-minus-style = "#ff453a"
+	line-numbers-plus-style = "#32d74b"
+	line-numbers-zero-style = "#636366"
+	line-numbers-left-style = "#3a3a3c"
+	line-numbers-right-style = "#3a3a3c"
+	blame-palette = "#1c1c1e #232325 #2c2c2e"
+	map-styles = bold purple => syntax "#2a1f3d", bold cyan => syntax "#1a2f3d"

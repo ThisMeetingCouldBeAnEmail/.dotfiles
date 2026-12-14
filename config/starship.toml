@@ -1,0 +1,83 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+palette = "apple"
+add_newline = true
+format = """$os$username$hostname$directory$git_branch$git_status$python$rust$golang$c$docker_context$cmd_duration
+$character"""
+
+[os]
+disabled = false
+style = "bold #d70a53"
+[os.symbols]
+Debian = " "
+
+[username]
+style_user = "bold orange"
+format = "[$user]($style) "
+
+[hostname]
+ssh_only = true
+style = "bold orange"
+format = "[@$hostname]($style) "
+
+[directory]
+style = "bold cyan"
+truncation_length = 4
+truncation_symbol = "…/"
+read_only = " 󰌾"
+
+[git_branch]
+symbol = " "
+style = "bold pink"
+
+[git_status]
+style = "bold red"
+
+[python]
+symbol = " "
+style = "yellow"
+
+[rust]
+symbol = " "
+style = "orange"
+
+[golang]
+symbol = " "
+style = "cyan"
+
+[c]
+symbol = " "
+style = "blue"
+
+[docker_context]
+symbol = " "
+style = "blue"
+
+[cmd_duration]
+min_time = 2000
+style = "gray"
+format = "[ $duration]($style)"
+
+[character]
+success_symbol = "[❯](bold blue)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](bold green)"
+
+# apple system colors (dark). same values live in kitty, bat, delta, btop, lazygit, fzf.
+[palettes.apple]
+red = "#ff453a"
+orange = "#ff9f0a"
+yellow = "#ffd60a"
+green = "#32d74b"
+mint = "#66d4cf"
+cyan = "#64d2ff"
+blue = "#0a84ff"
+indigo = "#5e5ce6"
+purple = "#bf5af2"
+pink = "#ff375f"
+text = "#f2f2f7"
+gray = "#8e8e93"
+gray2 = "#636366"
+gray3 = "#48484a"
+gray4 = "#3a3a3c"
+gray5 = "#2c2c2e"
+gray6 = "#1c1c1e"

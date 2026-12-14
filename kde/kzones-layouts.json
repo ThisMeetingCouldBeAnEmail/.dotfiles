@@ -1,0 +1,47 @@
+[
+  {
+    "name": "Workbench",
+    "padding": 8,
+    "zones": [
+      { "x": 0,  "y": 0,  "width": 25, "height": 100, "applications": ["kitty", "com.discordapp.Discord"] },
+      { "x": 25, "y": 0,  "width": 50, "height": 100, "applications": ["firefox-esr", "com.microsoft.VSCode"] },
+      { "x": 75, "y": 0,  "width": 25, "height": 60,  "applications": ["com.anthropic.Claude"] },
+      { "x": 75, "y": 60, "width": 25, "height": 40,  "applications": ["chrome-music.youtube.com__-Default"] }
+    ]
+  },
+  {
+    "name": "Thirds",
+    "padding": 8,
+    "zones": [
+      { "x": 0,     "y": 0, "width": 33.33, "height": 100 },
+      { "x": 33.33, "y": 0, "width": 33.34, "height": 100 },
+      { "x": 66.67, "y": 0, "width": 33.33, "height": 100 }
+    ]
+  },
+  {
+    "name": "Focus",
+    "padding": 8,
+    "zones": [
+      { "x": 0,  "y": 0, "width": 18, "height": 100 },
+      { "x": 18, "y": 0, "width": 64, "height": 100 },
+      { "x": 82, "y": 0, "width": 18, "height": 100 }
+    ]
+  },
+  {
+    "name": "Halves",
+    "padding": 8,
+    "zones": [
+      { "x": 0,  "y": 0, "width": 50, "height": 100 },
+      { "x": 50, "y": 0, "width": 50, "height": 100 }
+    ]
+  },
+  {
+    "name": "Two-thirds",
+    "padding": 8,
+    "zones": [
+      { "x": 0,  "y": 0,  "width": 66, "height": 100 },
+      { "x": 66, "y": 0,  "width": 34, "height": 50 },
+      { "x": 66, "y": 50, "width": 34, "height": 50 }
+    ]
+  }
+]

@@ -1,0 +1,54 @@
+name = macOS Dark
+lookAndFeel = Flat Dark
+useDarkDefaults = true
+
+// macOS dark palette
+color.palette.blue = #0A84FF
+color.palette.lightskyblue = #0A5FB4
+color.palette.aliceblue = #262628
+color.palette.cornflowerblue = #0A84FF
+color.palette.green = #30D158
+color.palette.orange = #FF9F0A
+color.palette.pink = #FF375F
+color.palette.purple = #BF5AF2
+color.palette.lightgray = #48484A
+color.palette.gray = #636366
+
+[color]system.color.bg.view = #1C1C1E
+[color]system.color.fg.view = #E5E5E7
+[color]system.color.bg.control = #2C2C2E
+[color]system.color.fg.control = #E5E5E7
+[color]system.color.fg.disabled = #6E6E73
+[color]system.color.bg.selected.view = #0A84FF
+[color]system.color.fg.selected.view = #FFFFFF
+[color]system.color.bg.border = #3A3A3C
+[color]system.color.bg.tooltip = #3A3A3C
+[color]system.color.fg.tooltip = #F2F2F7
+
+color.cursor.focused = #0A84FF
+color.cursor.unfocused = #5E5CE6
+color.bg.table.grid = #2C2C2E
+color.bg.table.row.alt = #232325
+
+font.monospaced = Fira Code-PLAIN-13
+[font]system.font.control = Inter-PLAIN-13
+[font]system.font.view = Inter-PLAIN-13
+[font]system.font.menu = Inter-PLAIN-13
+
+[laf.color]Panel.background = #2C2C2E
+[laf.color]MenuBar.background = #2C2C2E
+[laf.color]PopupMenu.background = #323234
+[laf.color]MenuItem.selectionBackground = #0A84FF
+[laf.color]Menu.selectionBackground = #0A84FF
+[laf.color]Table.selectionInactiveBackground = #3A3A3C
+[laf.color]Tree.selectionInactiveBackground = #3A3A3C
+[laf.color]List.selectionInactiveBackground = #3A3A3C
+[laf.color]TabbedPane.underlineColor = #0A84FF
+[laf.color]Component.focusColor = #0A84FF
+[laf.color]Component.borderColor = #3A3A3C
+[laf.color]Button.default.background = #0A84FF
+[laf.color]Button.default.foreground = #FFFFFF
+[laf.color]ScrollBar.thumb = #5A5A5E
+[laf.color]ScrollBar.track = #1C1C1E
+[laf.color]Separator.foreground = #3A3A3C
+[laf.color]ToolBar.background = #2C2C2E

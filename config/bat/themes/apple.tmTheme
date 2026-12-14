@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- apple system colors (dark), xcode-ish -->
+<plist version="1.0"><dict><key>name</key><string>apple</string><key>settings</key><array>
+<dict><key>settings</key><dict><key>background</key><string>#1c1c1e</string><key>foreground</key><string>#f2f2f7</string><key>caret</key><string>#0a84ff</string><key>selection</key><string>#3a5b8c</string><key>lineHighlight</key><string>#2c2c2e</string><key>gutterForeground</key><string>#636366</string></dict></dict>
+<dict><key>name</key><string>Comment</string><key>scope</key><string>comment</string><key>settings</key><dict><key>foreground</key><string>#8e8e93</string><key>fontStyle</key><string>italic</string></dict></dict>
+<dict><key>name</key><string>String</string><key>scope</key><string>string</string><key>settings</key><dict><key>foreground</key><string>#ff6961</string></dict></dict>
+<dict><key>name</key><string>Escape</string><key>scope</key><string>constant.character.escape</string><key>settings</key><dict><key>foreground</key><string>#ff9f0a</string></dict></dict>
+<dict><key>name</key><string>Number</string><key>scope</key><string>constant.numeric</string><key>settings</key><dict><key>foreground</key><string>#ffd60a</string></dict></dict>
+<dict><key>name</key><string>Constant</string><key>scope</key><string>constant.language, support.constant, variable.other.constant</string><key>settings</key><dict><key>foreground</key><string>#bf5af2</string></dict></dict>
+<dict><key>name</key><string>Keyword</string><key>scope</key><string>keyword, storage, keyword.operator.word</string><key>settings</key><dict><key>foreground</key><string>#ff375f</string><key>fontStyle</key><string>bold</string></dict></dict>
+<dict><key>name</key><string>Operator</string><key>scope</key><string>keyword.operator</string><key>settings</key><dict><key>foreground</key><string>#aeaeb2</string></dict></dict>
+<dict><key>name</key><string>Function</string><key>scope</key><string>entity.name.function, support.function, meta.function-call variable.function</string><key>settings</key><dict><key>foreground</key><string>#66d4cf</string></dict></dict>
+<dict><key>name</key><string>Type</string><key>scope</key><string>entity.name.type, entity.name.class, support.type, support.class, storage.type.class, storage.type.numeric, storage.type.primitive, storage.type.builtin</string><key>settings</key><dict><key>foreground</key><string>#64d2ff</string></dict></dict>
+<dict><key>name</key><string>Parameter</string><key>scope</key><string>variable.parameter</string><key>settings</key><dict><key>foreground</key><string>#ff9f0a</string></dict></dict>
+<dict><key>name</key><string>Variable</string><key>scope</key><string>variable, variable.other</string><key>settings</key><dict><key>foreground</key><string>#f2f2f7</string></dict></dict>
+<dict><key>name</key><string>Builtin variable</string><key>scope</key><string>variable.language</string><key>settings</key><dict><key>foreground</key><string>#bf5af2</string><key>fontStyle</key><string>italic</string></dict></dict>
+<dict><key>name</key><string>Punctuation</string><key>scope</key><string>punctuation</string><key>settings</key><dict><key>foreground</key><string>#aeaeb2</string></dict></dict>
+<dict><key>name</key><string>Comment punctuation</string><key>scope</key><string>comment punctuation, punctuation.definition.comment</string><key>settings</key><dict><key>foreground</key><string>#8e8e93</string><key>fontStyle</key><string>italic</string></dict></dict>
+<dict><key>name</key><string>Tag</string><key>scope</key><string>entity.name.tag</string><key>settings</key><dict><key>foreground</key><string>#0a84ff</string></dict></dict>
+<dict><key>name</key><string>Attribute</string><key>scope</key><string>entity.other.attribute-name</string><key>settings</key><dict><key>foreground</key><string>#ff9f0a</string></dict></dict>
+<dict><key>name</key><string>Key</string><key>scope</key><string>meta.mapping.key string, support.type.property-name</string><key>settings</key><dict><key>foreground</key><string>#64d2ff</string></dict></dict>
+<dict><key>name</key><string>Heading</string><key>scope</key><string>markup.heading, entity.name.section</string><key>settings</key><dict><key>foreground</key><string>#0a84ff</string><key>fontStyle</key><string>bold</string></dict></dict>
+<dict><key>name</key><string>Bold</string><key>scope</key><string>markup.bold</string><key>settings</key><dict><key>foreground</key><string>#f2f2f7</string><key>fontStyle</key><string>bold</string></dict></dict>
+<dict><key>name</key><string>Italic</string><key>scope</key><string>markup.italic</string><key>settings</key><dict><key>foreground</key><string>#f2f2f7</string><key>fontStyle</key><string>italic</string></dict></dict>
+<dict><key>name</key><string>Link</string><key>scope</key><string>markup.underline.link</string><key>settings</key><dict><key>foreground</key><string>#64d2ff</string><key>fontStyle</key><string>underline</string></dict></dict>
+<dict><key>name</key><string>Inline code</string><key>scope</key><string>markup.raw</string><key>settings</key><dict><key>foreground</key><string>#66d4cf</string></dict></dict>
+<dict><key>name</key><string>Inserted</string><key>scope</key><string>markup.inserted</string><key>settings</key><dict><key>foreground</key><string>#32d74b</string></dict></dict>
+<dict><key>name</key><string>Deleted</string><key>scope</key><string>markup.deleted</string><key>settings</key><dict><key>foreground</key><string>#ff453a</string></dict></dict>
+<dict><key>name</key><string>Changed</string><key>scope</key><string>markup.changed</string><key>settings</key><dict><key>foreground</key><string>#ffd60a</string></dict></dict>
+<dict><key>name</key><string>Invalid</string><key>scope</key><string>invalid</string><key>settings</key><dict><key>foreground</key><string>#ff453a</string><key>fontStyle</key><string>underline</string></dict></dict>
+</array></dict></plist>

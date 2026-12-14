@@ -1,0 +1,22 @@
+# apple system colors (dark)
+gui:
+  nerdFontsVersion: "3"
+  border: rounded
+  theme:
+    activeBorderColor: ["#0a84ff", bold]
+    inactiveBorderColor: ["#48484a"]
+    searchingActiveBorderColor: ["#ff9f0a", bold]
+    optionsTextColor: ["#64d2ff"]
+    selectedLineBgColor: ["#2c2c2e"]
+    inactiveViewSelectedLineBgColor: ["#2c2c2e"]
+    cherryPickedCommitFgColor: ["#0a84ff"]
+    cherryPickedCommitBgColor: ["#3a5b8c"]
+    markedBaseCommitFgColor: ["#ffd60a"]
+    unstagedChangesColor: ["#ff453a"]
+    defaultFgColor: ["#f2f2f7"]
+  authorColors:
+    "*": "#bf5af2"
+git:
+  paging:
+    colorArg: always
+    pager: delta --paging=never

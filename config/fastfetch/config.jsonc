@@ -1,0 +1,39 @@
+// "About This Mac" for debian: swirl logo, one bold headline, grey labels, white values,
+// quiet grey for secondary detail, and the six-colour stripe instead of a palette dump.
+// The logo is sent over the kitty graphics protocol: works in kitty, Konsole and Yakuake.
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "logo": {
+        "type": "kitty",
+        "source": "~/.config/fastfetch/debian-swirl.png",
+        "width": 22,
+        "height": 11,
+        "padding": { "top": 1, "left": 2, "right": 5 }
+    },
+    "display": {
+        "separator": "",
+        "key": { "width": 12 },
+        "color": { "keys": "38;2;142;142;147", "output": "38;2;242;242;247" }
+    },
+    "modules": [
+        "break",
+        { "type": "os", "key": " ", "format": "\u001b[1;38;2;255;255;255m{id} {version-id}\u001b[0;38;2;124;124;128m  {codename}" },
+        { "type": "de", "key": " ", "format": "\u001b[38;2;142;142;147m{pretty-name} {version}" },
+        "break",
+        { "type": "command", "key": "Chip",
+          "text": "sed -nE '/^model name/{s/.*: //;s/\\((R|TM)\\)//g;s/ ?(CPU|[0-9]+th Gen) ?/ /g;s/ @.*//;s/ +/ /g;s/^ //;p;q}' /proc/cpuinfo | tr -d '\\n'; printf '\\033[38;2;124;124;128m  %s cores' $(sed -nE '/^cpu cores/{s/.*: //p;q}' /proc/cpuinfo)" },
+        { "type": "command", "key": "Graphics",
+          "text": "lspci 2>/dev/null | grep -m1 -E 'VGA|3D' | sed -E 's/.*\\[(.*)\\].*/\\1/; s/ Lite Hash Rate//'" },
+        { "type": "memory", "key": "Memory",  "format": "{used}\u001b[38;2;124;124;128m of {total}" },
+        { "type": "disk",   "key": "Storage", "folders": "/", "format": "{size-used}\u001b[38;2;124;124;128m of {size-total}" },
+        { "type": "display","key": "Display", "compactType": "original-with-refresh-rate" },
+        "break",
+        { "type": "command", "key": "Kernel", "text": "uname -r | cut -d+ -f1" },
+        { "type": "shell",   "key": "Shell",  "format": "{pretty-name} {version}" },
+        { "type": "uptime",  "key": "Uptime" },
+        "break",
+        // the six-colour apple stripe, in the apple system colours
+        { "type": "custom", "key": " ", "format": "\u001b[38;2;50;215;75m━━━━\u001b[38;2;255;214;10m━━━━\u001b[38;2;255;159;10m━━━━\u001b[38;2;255;69;58m━━━━\u001b[38;2;191;90;242m━━━━\u001b[38;2;10;132;255m━━━━" },
+        "break"
+    ]
+}
