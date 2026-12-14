@@ -1,5 +1,5 @@
 <div align=center>
-    <img src="./assets/title.svg" alt="Debian 13 trixie - KDE Plasma 6.3.6 - MacRice">
+
 
 <sub>all the looks of a mac, none of the troubles. 🫩</sub>
 </div>
