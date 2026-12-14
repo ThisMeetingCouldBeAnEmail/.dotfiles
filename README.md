@@ -1,7 +1,7 @@
 <div align=center>
     <img src="./assets/title.svg" alt="Debian 13 trixie - KDE Plasma 6.3.6 - MacRice">
 
-<sub>all the looks of a mac, none of the dongles. 🍑</sub>
+<sub>all the looks of a mac, none of the troubles. 🫩</sub>
 </div>
 
 <br>
@@ -24,5 +24,5 @@ debian 13 trixie · kde plasma 6.3.6 · [whitesur](https://github.com/vinceliuic
 git clone https://github.com/ThisMeetingCouldBeAnEmail/.dotfiles ~/.dotfiles && ~/.dotfiles/install.sh
 ```
 
-<sub>works on my machine. that's the whole point — it's my machine.</sub>
+<sub>works on my machine. that's the whole point; it's my machine.</sub>
 </div>
