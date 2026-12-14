@@ -10,8 +10,6 @@
 
 <div align=center><img src="./assets/terminal.png" width="75%"></div>
 
-<div align=center><img src="./assets/code.png" width="75%"></div>
-
 <div align=center><img src="./assets/firefox.png" width="75%"></div>
 
 <br>
