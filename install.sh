@@ -23,4 +23,11 @@ bash firefox/install.sh
 bash apps/install.sh
 bash kde/apply-macos.sh
 bash kde/window-zones.sh
+# rounded WhiteSur-style icons for apps the icon theme doesn't cover (re-run after installing apps)
+if [ -d ~/.local/share/icons/WhiteSur ] && python3 -c 'import PIL' 2>/dev/null; then
+  echo ":: rounded icons for apps WhiteSur doesn't theme"
+  python3 kde/round-icons.py | tail -1
+else
+  echo ":: skipped rounded icons (needs the WhiteSur icon theme and python3-pil)"
+fi
 echo "done. backup: $bak — log out and back in."
