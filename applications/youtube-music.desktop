@@ -2,10 +2,10 @@
 Version=1.0
 Type=Application
 Name=YouTube Music
-Comment=Stream music from music.youtube.com
-Exec=/usr/bin/google-chrome-stable --profile-directory=Default --app=https://music.youtube.com/
+Comment=YouTube Music in the terminal (ytm: menus + mpv, audio only)
+Exec=kitty --class ytm --title "YouTube Music" -e ytm
 Icon=youtube-music-desktop-app
 Terminal=false
 Categories=AudioVideo;Audio;Player;
-StartupWMClass=chrome-music.youtube.com__-Default
-Keywords=youtube;music;ytmusic;
+StartupWMClass=ytm
+Keywords=youtube;music;ytmusic;ytm;

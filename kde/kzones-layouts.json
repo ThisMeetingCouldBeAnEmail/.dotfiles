@@ -6,7 +6,7 @@
       { "x": 0,  "y": 0,  "width": 25, "height": 100, "applications": ["kitty", "com.discordapp.Discord"] },
       { "x": 25, "y": 0,  "width": 50, "height": 100, "applications": ["firefox-esr", "com.microsoft.VSCode"] },
       { "x": 75, "y": 0,  "width": 25, "height": 60,  "applications": ["com.anthropic.Claude"] },
-      { "x": 75, "y": 60, "width": 25, "height": 40,  "applications": ["chrome-music.youtube.com__-Default"] }
+      { "x": 75, "y": 60, "width": 25, "height": 40,  "applications": ["ytm"] }
     ]
   },
   {
@@ -50,7 +50,7 @@
     "orientation": "portrait",
     "padding": 8,
     "zones": [
-      { "x": 0, "y": 0,     "width": 100, "height": 33.25, "applications": ["com.discordapp.Discord", "chrome-music.youtube.com__-Default"] },
+      { "x": 0, "y": 0,     "width": 100, "height": 33.25, "applications": ["com.discordapp.Discord", "ytm"] },
       { "x": 0, "y": 33.25, "width": 100, "height": 33.5,  "applications": ["firefox-esr", "com.microsoft.VSCode", "kitty"] },
       { "x": 0, "y": 66.75, "width": 100, "height": 33.25, "applications": ["com.anthropic.Claude"] }
     ]

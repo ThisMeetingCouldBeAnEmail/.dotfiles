@@ -1,0 +1,166 @@
+#!/usr/bin/env bash
+# ytm: YouTube Music in the terminal, about 60 MB of RAM instead of a 1.3 GB Chrome app.
+# Pick everything from menus (arrow keys + enter, type to filter, esc goes back), play audio-only in mpv
+# with a now-playing screen: cover art (in kitty), progress, next up (config/ytm/player.lua).
+# Your library comes from the YouTube login in your browser (YTM_BROWSER, default chrome).
+# Menus use termmenu (github.com/ThisMeetingCouldBeAnEmail/termmenu), or fzf if it's missing.
+# Needs: mpv, mpv-mpris (media keys), ffmpeg + curl (cover art), a current yt-dlp
+# (pipx install 'yt-dlp[default]') and deno (pipx install deno) for YouTube's player challenge.
+set -uo pipefail
+
+YTDLP="${YTDLP:-$HOME/.local/bin/yt-dlp}"; [ -x "$YTDLP" ] || YTDLP="$(command -v yt-dlp)"
+BROWSER="${YTM_BROWSER:-chrome}"
+CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/ytm"; mkdir -p "$CACHE"
+MAX_AGE_MIN=360   # lists are re-fetched after 6 hours, or right away with ctrl-r
+TAB=$'\t'
+here="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
+PLAYER=""
+for f in "$here/../config/ytm/player.lua" "${XDG_CONFIG_HOME:-$HOME/.config}/ytm/player.lua"; do
+  [ -f "$f" ] && { PLAYER="$f"; break; }
+done
+
+# the dotfiles' apple palette, same colours as FZF_DEFAULT_OPTS in .zshrc (blue accent, orange matches,
+# see-through background so kitty's blur shows). icons are nerd font glyphs.
+ACCENT=$'\e[38;2;10;132;255m'; DIM=$'\e[38;2;142;142;147m'; RST=$'\e[0m'
+FZF_THEME='fg:#f2f2f7,bg:-1,hl:#ff9f0a,fg+:#ffffff,bg+:#2c2c2e,hl+:#ff9f0a,border:#48484a'
+FZF_THEME+=',label:#f2f2f7:bold,prompt:#0a84ff,pointer:#0a84ff,marker:#32d74b,spinner:#bf5af2'
+FZF_THEME+=',info:#636366,header:#8e8e93,query:#f2f2f7,separator:#3a3a3c,gutter:-1'
+TERMMENU="$(command -v termmenu)"
+I_NOTE='󰝚'; I_HEART='󰋑'; I_SEARCH='󰍉'; I_LIST='󰲸'; I_PLAY='󰐊'; I_SHUF='󰒝'
+
+yt() { "$YTDLP" -q --no-warnings --cookies-from-browser "$BROWSER" "$@" 2>/dev/null; }
+
+# menu <title> <keys hint>: lines are "label<TAB>value<TAB>detail<TAB>icon"; prints the key pressed (empty
+# for enter), then the chosen line. exits 1 on esc (back) and 130 on ctrl-c (quit).
+menu() {
+  if [ -n "$TERMMENU" ]; then
+    "$TERMMENU" --title "$I_NOTE  $1" --header "$2" --expect ctrl-r
+    return
+  fi
+  # fzf: show "icon  label  detail" and hand back the original line; esc and ctrl-c both just go back
+  awk -F'\t' -v d="$DIM" -v r="$RST" '{ printf "%s  %s  %s%s%s\t%s\n", $4, $1, d, $3, r, $0 }' |
+  fzf --ansi --reverse --height=100% --margin=0,1 --padding=1,2 \
+      --border=rounded --border-label=" $I_NOTE  $1 " --border-label-pos=4 \
+      --delimiter="$TAB" --with-nth=1 --prompt='❯ ' --pointer='▌' --marker='●' --separator='─' \
+      --info=inline-right --no-scrollbar --highlight-line \
+      --header="$2" --header-first --expect=ctrl-r --color="$FZF_THEME" |
+  sed "2s/^[^$TAB]*$TAB//" || return 1
+}
+
+field() { cut -f"$1" <<<"$2"; }  # field <n> <line>
+
+loading() { clear; printf '\n\n    %s%s%s  %s%s…%s' "$ACCENT" "$I_NOTE" "$RST" "$DIM" "$1" "$RST" >&2; }
+
+# cached <file> <label> <cmd...>: run cmd into the cache file unless it is fresh
+cached() {
+  local f="$CACHE/$1" label="$2"; shift 2
+  if [ ! -s "$f" ] || [ -n "$(find "$f" -mmin +$MAX_AGE_MIN 2>/dev/null)" ]; then
+    [ -n "$TERMMENU" ] || loading "$label"   # termmenu shows its own spinner while it waits
+    "$@" > "$f.tmp" && mv "$f.tmp" "$f"
+  fi
+  cat "$f" 2>/dev/null
+}
+
+count() {  # count <playlist id>: prints "id<TAB>number of tracks" (0 if youtube won't say)
+  local n; n="$(yt --flat-playlist -I 0 --print 'playlist:%(playlist_count)s' "https://www.youtube.com/playlist?list=$1")"
+  [[ "$n" =~ ^[0-9]+$ ]] || n=0
+  printf '%s\t%s\n' "$1" "$n"
+}
+export -f yt count; export YTDLP BROWSER
+
+# liked music and search on top, then your playlists, the biggest first. the playlists feed doesn't say
+# how many tracks each has, so each one is asked on its own, six at a time (cached like everything else)
+playlists() {
+  local lists counts
+  lists="$(yt --flat-playlist --print "%(id)s${TAB}%(title)s" 'https://www.youtube.com/feed/playlists' |
+           grep -vE "^(LM|LL|WL|YS)${TAB}")"
+  counts="$( { echo LM; cut -f1 <<<"$lists"; } | xargs -P6 -I{} bash -c 'count "$1"' _ {})"
+  songs() { [ "$1" = 1 ] && echo '1 song' || echo "$1 songs"; }
+  printf 'Liked music\tLM\t%s\t%s\n' "$(songs "$(awk -F'\t' '$1 == "LM" { print $2 }' <<<"$counts")")" "$I_HEART"
+  printf 'Search\t:search\t\t%s\n' "$I_SEARCH"
+  awk -F'\t' -v OFS='\t' -v i="$I_LIST" 'NR == FNR { n[$1] = $2; next }
+       { c = n[$1] + 0; print c, $2, $1, (c ? c (c == 1 ? " song" : " songs") : ""), i }' \
+      <(printf '%s\n' "$counts") <(printf '%s\n' "$lists") |
+    sort -t"$TAB" -k1,1nr -s | cut -f2-
+}
+
+tracks() { yt --flat-playlist --print "%(title)s  ·  %(channel,uploader|)s${TAB}%(id)s" "https://www.youtube.com/playlist?list=$1"; }
+
+# "song  ·  channel<TAB>id" -> "song<TAB>id<TAB>artist<TAB>icon" for menu
+pretty() {
+  awk -F'\t' -v i="$I_NOTE" '{
+    n = split($1, p, "  ·  "); t = p[1]; a = (n > 1) ? p[n] : ""
+    sub(/ - Topic$/, "", a); sub(/VEVO$/, "", a)
+    printf "%s\t%s\t%s\t%s\n", t, $2, a, i
+  }'
+}
+
+# play <name> <list file> <start index> [--shuffle]: plays in mpv, q returns to the menu
+play() {
+  local m3u="$CACHE/now-playing.m3u"
+  awk -F'\t' 'BEGIN { print "#EXTM3U" }
+              { print "#EXTINF:-1," $1; print "https://music.youtube.com/watch?v=" $2 }' "$2" > "$m3u"
+  local ui=(--msg-level=all=no,statusline=status
+            --term-status-msg='  ▶ ${media-title}   ${time-pos} / ${duration}${?pause==yes:   ⏸ paused}')
+  [ -n "$PLAYER" ] && ui=(--msg-level=all=no --script="$PLAYER")
+  clear
+  # youtube masters loud and the browser turns it down to about -14 LUFS; mpv plays it raw, so do the
+  # same here (-16 LUFS, peaks under -1.5 dB) and start at the volume you last left it on (100 the first time)
+  YTM_SOURCE="$1" YTM_CACHE="$CACHE" YTM_SHUFFLE="$([ "${4:-}" = --shuffle ] && echo 1)" \
+  mpv --no-video --no-resume-playback "${ui[@]}" \
+      --af='lavfi=[loudnorm=I=-16:TP=-1.5:LRA=11]' \
+      --volume="$(cat "$CACHE/volume" 2>/dev/null || echo 100)" \
+      --ytdl-format='bestaudio/best' \
+      --script-opts="ytdl_hook-ytdl_path=$YTDLP" \
+      --ytdl-raw-options="cookies-from-browser=$BROWSER" \
+      --playlist-start="$3" ${4:-} "$m3u"
+}
+
+open_list() {  # open_list <name> <playlist id>
+  local name="$1" id="$2" list="$CACHE/list-$2" pick key line idx
+  while :; do
+    pick="$( { printf 'Play all\t:all\t\t%s\nShuffle all\t:shuffle\t\t%s\n' "$I_PLAY" "$I_SHUF"
+               cached "list-$id" "loading $name" tracks "$id" | pretty; } |
+             menu "$name" 'enter play  ·  type to filter  ·  ctrl-r refresh  ·  esc back')"
+    case $? in 0) ;; 130) exit 0 ;; *) return ;; esac
+    key="$(head -1 <<<"$pick")"; line="$(sed -n 2p <<<"$pick")"
+    if [ "$key" = ctrl-r ]; then [ "$id" = search ] && return; rm -f "$list"; continue; fi
+    [ -n "$line" ] || return
+    case "$(field 2 "$line")" in
+      :all)     play "$name" "$list" 0 ;;
+      :shuffle) play "$name" "$list" 0 --shuffle ;;
+      *)        idx="$(cut -f2 "$list" | grep -nxF "$(field 2 "$line")" | head -1 | cut -d: -f1)"
+                play "$name" "$list" "$(( ${idx:-1} - 1 ))" ;;
+    esac
+  done
+}
+
+search() {
+  local q
+  if [ -n "$TERMMENU" ]; then
+    q="$("$TERMMENU" --input --title "$I_SEARCH  Search" --placeholder 'Artist, song or album' \
+          --header 'enter search  ·  esc back')"
+    [ $? = 130 ] && exit 0
+  else
+    q="$(: | fzf --reverse --height=100% --margin=0,1 --padding=1,2 --print-query \
+        --border=rounded --border-label=" $I_SEARCH  Search " --border-label-pos=4 --prompt='❯ ' \
+        --info=hidden --no-scrollbar --header='type an artist, song or album  ·  enter search  ·  esc back' \
+        --header-first --color="$FZF_THEME" | head -1)"
+  fi
+  [ -n "$q" ] || return
+  loading "searching for $q"
+  yt --flat-playlist --print "%(title)s  ·  %(channel,uploader|)s${TAB}%(id)s" "ytsearch25:$q" > "$CACHE/list-search"
+  open_list "“$q”" search
+}
+
+[ -x "$YTDLP" ] || { echo "ytm: needs yt-dlp (pipx install 'yt-dlp[default]')"; exit 1; }
+while :; do
+  # the library cache holds menu lines (label, id, detail, icon); "playlists" was the older format
+  pick="$(cached library 'loading your library' playlists |
+          menu 'YouTube Music' 'enter open  ·  type to filter  ·  ctrl-r refresh  ·  esc quit')" || exit 0
+  key="$(head -1 <<<"$pick")"; line="$(sed -n 2p <<<"$pick")"
+  [ "$key" = ctrl-r ] && { rm -f "$CACHE/library"; continue; }
+  [ -n "$line" ] || exit 0
+  id="$(field 2 "$line")"; name="$(field 1 "$line")"
+  if [ "$id" = :search ]; then search; else open_list "$name" "$id"; fi
+done
